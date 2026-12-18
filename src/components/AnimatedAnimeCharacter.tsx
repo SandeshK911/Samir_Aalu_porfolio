@@ -117,6 +117,7 @@ export default function AnimatedAnimeCharacter({
         rig.pointer.nx = clampN((clientX - fx) / (window.innerWidth * 0.45));
         rig.pointer.ny = clampN((clientY - fy) / (window.innerHeight * 0.45));
         rig.pointer.active = true;
+        rig.markActive(); // full frame rate while the cursor moves
       };
       const onMove = (e: PointerEvent) => {
         setPointer(e.clientX, e.clientY);
