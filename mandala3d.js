@@ -10,7 +10,7 @@ import * as THREE from "three";
 
 const canvas = document.getElementById("mandala");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const FPS = 30;
+const FPS = 20; // the dial turns very slowly: 20 fps is visually identical
 const introPlaying = () => document.documentElement.classList.contains("intro-playing");
 const TAU = Math.PI * 2;
 const INK = "#8a3216";

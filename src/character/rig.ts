@@ -33,6 +33,8 @@ export interface PointerState {
 }
 
 const TAU = Math.PI * 2;
+/** Warm parchment tone multiplied into every layer (replaces a CSS sepia filter). */
+const TONE = new THREE.Color(0xfff0dc);
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a));
@@ -93,6 +95,7 @@ export class CharacterRig {
   private clock = 0;
   private running = false;
   private lastTime = 0;
+  private activeAt = 0;
   private frame = 0;
 
   options: RigOptions = {
@@ -192,7 +195,7 @@ export class CharacterRig {
   }
 
   private material(t: THREE.Texture) {
-    const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false });
+    const m = new THREE.MeshBasicMaterial({ map: t, color: TONE, transparent: true, depthTest: false, depthWrite: false });
     this.disposables.push(m);
     return m;
   }
@@ -245,13 +248,23 @@ export class CharacterRig {
     this.lastTime = performance.now();
     const loop = (now: number) => {
       if (!this.running) return;
+      this.frame = requestAnimationFrame(loop);
+      const elapsed = now - this.lastTime;
+      // full frame rate while the visitor interacts or a gesture plays;
+      // the idle motion (breathing, drift, blinks) is smooth at 30 fps
+      const busy = now - this.activeAt < 1500 || this.gesture.active || this.pointer.hover;
+      if (!busy && elapsed < 1000 / 30 - 2) return;
       // rAF timestamps can predate start(): never step backwards
-      const dt = Math.min(0.05, Math.max(0, (now - this.lastTime) / 1000));
+      const dt = Math.min(0.05, Math.max(0, elapsed / 1000));
       this.lastTime = now;
       this.step(dt);
-      this.frame = requestAnimationFrame(loop);
     };
     this.frame = requestAnimationFrame(loop);
+  }
+
+  /** Call on pointer activity: runs at full frame rate for a moment. */
+  markActive() {
+    this.activeAt = performance.now();
   }
 
   stop() {
@@ -430,7 +443,7 @@ class EyeLayer {
     this.tex = new THREE.CanvasTexture(c);
     this.tex.colorSpace = THREE.SRGBColorSpace;
     this.geo = new THREE.PlaneGeometry(this.box.w, this.box.h);
-    this.mat = new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthTest: false, depthWrite: false });
+    this.mat = new THREE.MeshBasicMaterial({ map: this.tex, color: TONE, transparent: true, depthTest: false, depthWrite: false });
     this.mesh = new THREE.Mesh(this.geo, this.mat);
     this.mesh.renderOrder = 2;
   }

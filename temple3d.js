@@ -14,8 +14,11 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // Performance budget: this is a faint background, so it renders at a
 // modest resolution and frame rate.
-const MAX_PIXEL_RATIO = 1.25;
-const FPS = 30;
+// a faint, blended background: three-quarter resolution is indistinguishable
+// and draws ~3x fewer pixels than 1.25x
+const MAX_PIXEL_RATIO = 0.75;
+const FPS = 30;       // while the camera is moving (scroll / mouse)
+const IDLE_FPS = 12;  // otherwise: only bells, flames and banner move
 
 const canvas = document.getElementById("temple-bg");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -368,13 +371,15 @@ function init() {
   const cur = { angle: 0, height: 0, mx: 0, my: 0 };
   let progress = 0;
 
+  let lastOpacity = "";
   const readScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     progress = max > 0 ? scrollY / max : 0;
     target.angle = -0.55 + progress * 1.5;
     target.height = progress;
     // faint behind the hero, stronger further down the page
-    canvas.style.opacity = (0.14 + Math.min(progress * 3, 1) * 0.4).toFixed(3);
+    const op = (0.14 + Math.min(progress * 3, 1) * 0.4).toFixed(2);
+    if (op !== lastOpacity) canvas.style.opacity = lastOpacity = op;
   };
   addEventListener("scroll", readScroll, { passive: true });
   addEventListener("mousemove", (e) => {
@@ -434,12 +439,17 @@ function init() {
     render(0);
     addEventListener("scroll", () => render(0), { passive: true });
   } else {
-    // capped frame rate: plenty for swaying bells, half the GPU work
+    // adaptive frame rate: full while the camera eases toward its target,
+    // low when only the small details (bells, flames, banner) move
     let last = 0;
+    const moving = () => {
+      for (const key of Object.keys(cur)) if (Math.abs(target[key] - cur[key]) > 0.0015) return true;
+      return false;
+    };
     renderer.setAnimationLoop(() => {
       if (document.hidden) return;
       const t = clock.getElapsedTime();
-      if (t - last < 1 / FPS) return;
+      if (t - last < 1 / (moving() ? FPS : IDLE_FPS)) return;
       last = t;
       render(t);
     });

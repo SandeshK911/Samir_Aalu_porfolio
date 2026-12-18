@@ -462,6 +462,18 @@ input, textarea { font-family: var(--sans); font-style: italic; font-size: 17px;
 body {
   color: var(--text);
   background-color: var(--paper);
+  background-image: none;
+}
+/* The parchment is painted once on its own fixed, GPU-composited layer.
+   (As fixed backgrounds on body, the browser had to repaint the whole
+   viewport, noise filters included, on every scroll frame.) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform;
   background-image:
     /* burnt, darker edges */
     radial-gradient(ellipse at center, transparent 45%, rgba(120, 70, 25, 0.22) 80%, rgba(80, 40, 10, 0.45) 100%),
@@ -471,7 +483,6 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
     /* fibres */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .4' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.25'/%3E%3C/svg%3E");
-  background-attachment: fixed, fixed, scroll, scroll;
   background-size: 100% 100%, 100% 100%, auto, auto;
   background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
@@ -684,3 +695,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 }
 #character-root, #character-root > .anime-character { width: 100%; height: 100%; }
 #character-root > img { width: 100%; height: 100%; display: block; }
+
+/* ==========================================================
+   Performance
+   ========================================================== */
+/* no backdrop blur: it was recomputed every time the temple canvas
+   behind the nav redrew; a near-opaque bar looks the same */
+.nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(236, 220, 180, 0.96); }
+/* moved with transform only, on its own layer */
+.diya-glow { will-change: transform; }
+/* the warm tone is applied inside the character renderer instead of a CSS
+   filter, which would re-filter the canvas on every frame */
+.portrait { filter: none; }
+#character-root > img { filter: sepia(0.18) saturate(0.98) contrast(1.02); }
