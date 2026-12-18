@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samir Pandey · Electronics Engineering & Project Coordination</title>
+  <meta name="description" content="Samir Pandey: Bachelor's student in Electronics Engineering and Project & Operations Coordinator at Aparajit Works, based in Nepal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=IM+Fell+English+SC&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/intro.css" />
+  <!-- hero artwork: fetch early, in parallel with the scripts -->
+  <link rel="preload" as="image" href="/samir-anime.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/anime/anime-head.webp" type="image/webp" crossorigin="anonymous" />
+  <link rel="preload" as="image" href="/anime/anime-body.webp" type="image/webp" crossorigin="anonymous" />
+  <script>
+    // Opening chino: plays on every page load.
+    document.documentElement.classList.add("intro-playing");
+  </script>
+</head>
+<body>
+  <!-- Opening: a Nepali birth-chart scroll (जन्म चिना) unrolls -->
+  <div class="chino" id="chino">
+    <div class="chino-scroll" aria-hidden="true">
+      <div class="chino-rod chino-rod--top"></div>
+      <div class="chino-paper">
+        <div class="chino-inner">
+          <p class="chino-head">॥ शुभम् ॥</p>
+          <svg class="chino-orn" viewBox="0 0 280 10" preserveAspectRatio="none">
+            <path d="M0 5 H120 M160 5 H280" stroke="currentColor" stroke-width="1" />
+            <path d="M140 0 L146 5 L140 10 L134 5 Z M124 5 L127 2 L130 5 L127 8 Z M150 5 L153 2 L156 5 L153 8 Z" fill="currentColor" />
+          </svg>
+          <p class="chino-name">समीर पाण्डे</p>
+          <p class="chino-sub">Samir Pandey</p>
+          <ul class="chino-roles">
+            <li>Project &amp; Operations Coordinator</li>
+            <li class="chino-org">Aparajit Works</li>
+            <li>Electronics Engineering Student</li>
+          </ul>
+          <p class="chino-tagline">Built through curiosity. Refined through experience.</p>
+        </div>
+      </div>
+      <div class="chino-rod chino-rod--bottom"></div>
+    </div>
+    <button class="chino-skip" type="button" aria-label="Skip intro">Skip ›</button>
+  </div>
+
+  <!-- Reusable ornaments -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lotus" viewBox="0 0 64 32">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M32 3c5 6 5 15 0 23c-5-8-5-17 0-23z" />
+        <path d="M32 26c-2-8-8-13-15-14c1 7 7 13 15 14z" />
+        <path d="M32 26c2-8 8-13 15-14c-1 7-7 13-15 14z" />
+        <path d="M32 26c-6-3-14-4-20-1c5 3 13 3 20 1z" />
+        <path d="M32 26c6-3 14-4 20-1c-5 3-13 3-20 1z" />
+        <path d="M14 29.5h36" />
+      </g>
+    </symbol>
+    <!-- SP monogram inside a circle -->
+    <linearGradient id="spGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a6424" />
+      <stop offset="1" stop-color="#5a3210" />
+    </linearGradient>
+    <symbol id="sp" viewBox="0 0 64 64">
+      <g fill="none" stroke="url(#spGold)" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="29.5" stroke-width="1.4" />
+        <path d="M15 51c9 3.5 24 3.5 34-2.5" stroke-width="1.3" />
+      </g>
+      <text x="32" y="44" text-anchor="middle" font-family="Fondamento, Georgia, serif" font-style="italic" font-size="31" fill="url(#spGold)" letter-spacing="-2">SP</text>
+      <path d="M32 11.5l2.2 2.2-2.2 2.2-2.2-2.2z" fill="url(#spGold)" />
+    </symbol>
+    <!-- Social icons -->
+    <symbol id="i-facebook" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07" />
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+        <circle cx="12" cy="12" r="4.3" />
+      </g>
+      <circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" />
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.6 20.4l1.2-4.1A9 9 0 1 1 8 19.3z" />
+      <path fill="currentColor" d="M8.9 7.6c.3-.5.6-.5.9-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3-.1.5.5.9 1.6 2 2.6 2.5.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.8c.2.1.4.3.3.6 0 .6-.3 1.4-1 1.7-.8.4-1.7.4-3.4-.4-2.1-1-3.5-3-3.9-3.7-.4-.9-.5-1.9-.2-2.9z" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+        <path d="M3 6l9 7 9-7" />
+      </g>
+    </symbol>
+  </svg>
+
+  <canvas id="temple-bg" aria-hidden="true"></canvas>
+  <div class="diya-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Samir Pandey, home"><svg class="sp-mark"><use href="#sp" /></svg><span class="logo-text">Samir Pandey</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="shloka deva">॥ योगः कर्मसु कौशलम् ॥</p>
+          <p class="shloka-tr">"Excellence in action is yoga." · Bhagavad Gita 2.50</p>
+          <h1>Samir Pandey</h1>
+          <p class="name-deva deva">समीर पाण्डे</p>
+          <p class="role">Electronics Engineering Student <span class="sep">◆</span> Project &amp; Operations Coordinator</p>
+          <p class="lead">
+            I turn ideas into organised, achievable projects. At <a href="#experience" class="inline-link">Aparajit Works</a>
+            I coordinate people, plans and resources. At university I study the circuits and systems behind them.
+          </p>
+          <div class="actions">
+            <a href="#experience" class="btn">View experience</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <div class="arch">
+            <canvas id="mandala" class="mandala" aria-hidden="true"></canvas>
+            <div class="portrait" id="portrait">
+              <!-- animated character (src/main.tsx); the image shows until it mounts -->
+              <div id="character-root">
+                <img src="/samir-anime.webp" alt="Illustrated portrait of Samir Pandey" width="1199" height="1312" fetchpriority="high" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frieze" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="deva-title deva">परिचय</p>
+          <p class="label">०१ · About</p>
+          <svg class="lotus"><use href="#lotus" /></svg>
+        </header>
+        <div class="prose center">
+          <h2>Engineering mindset, organiser by practice.</h2>
+          <p>
+            I'm a Bachelor's student in Electronics Engineering with a practical streak. I like understanding
+            how systems work, and I like making sure they actually get built.
+          </p>
+          <p>
+            At Aparajit Works I focus on coordination, planning and managing resources so that the collective
+            can work effectively and bring projects to completion. My studies in circuits, embedded systems and
+            signal processing help me plan realistic projects and work closely with the people building them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="deva-title deva">कर्म</p>
+          <p class="label">०२ · Experience</p>
+          <svg class="lotus"><use href="#lotus" /></svg>
+        </header>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Project &amp; Operations Coordinator</h3>
+              <p class="org">Aparajit Works · Nepal</p>
+            </div>
+            <p class="date">Present</p>
+          </div>
+          <p>
+            Helping turn ideas into organised and achievable projects, with a focus on coordination,
+            planning and resource management so the team can deliver.
+          </p>
+          <ul class="ticks">
+            <li>Plan projects and set realistic schedules</li>
+            <li>Coordinate team members and keep work moving</li>
+            <li>Manage resources and day-to-day operations</li>
+            <li>Coordinate events and solve organisational problems</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section id="expertise" class="section">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="deva-title deva">कौशल</p>
+          <p class="label">०३ · Areas of Expertise</p>
+          <svg class="lotus"><use href="#lotus" /></svg>
+        </header>
+        <div class="panel">
+          <h3 class="center">Project &amp; Operations</h3>
+          <ul class="list list-2">
+            <li>Project planning</li><li>Team coordination</li>
+            <li>Resource management</li><li>Scheduling</li>
+            <li>Operational management</li><li>Event coordination</li>
+            <li>Organisational problem-solving</li><li>Project execution</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="deva-title deva">सम्पर्क</p>
+          <p class="label">०४ · Contact</p>
+          <svg class="lotus"><use href="#lotus" /></svg>
+        </header>
+        <div class="center contact-intro">
+          <h2>Have something in mind?<br /><em>Let's build it together.</em></h2>
+          <a href="mailto:samir@aparajitworks.com" class="email-link">samir@aparajitworks.com</a>
+          <ul class="socials" aria-label="Social links">
+            <!-- Replace the placeholder links with your own profiles / number -->
+            <li><a class="social facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook" /></svg><span>Facebook</span></a></li>
+            <li><a class="social instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram" /></svg><span>Instagram</span></a></li>
+            <li><a class="social github" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github" /></svg><span>GitHub</span></a></li>
+            <li><a class="social whatsapp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp" /></svg><span>WhatsApp</span></a></li>
+          </ul>
+        </div>
+        <form class="panel form" id="contact-form">
+          <div class="form-row">
+            <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <div class="form-foot">
+            <button type="submit" class="btn">Send message</button>
+            <p class="form-note" id="form-note" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frieze" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Samir Pandey</p>
+      <p class="muted"><em>Built through curiosity. Refined through experience.</em></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/intro.js"></script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

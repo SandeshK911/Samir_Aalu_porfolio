@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character demo · Samir Pandey</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f6efe0; color: #3b2412; }
+    .demo { display: grid; grid-template-columns: 1fr 320px; min-height: 100vh; }
+    .stage { display: grid; place-items: center; padding: 32px; }
+    .panel { background: #fffaf0; border-left: 1px solid #e3d5b8; padding: 24px; display: grid; gap: 14px; align-content: start; }
+    .panel h1 { font-size: 18px; margin: 0; }
+    .hint { margin: 0; font-size: 13px; opacity: .75; }
+    fieldset { border: 1px solid #e3d5b8; border-radius: 8px; padding: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips button, .replay { border: 1px solid #c9b48c; background: #fff; border-radius: 999px; padding: 5px 11px; cursor: pointer; font: inherit; font-size: 13px; color: inherit; }
+    .chips button.on { background: #6b3f12; color: #fff; border-color: #6b3f12; }
+    .row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .row input[type=range] { flex: 1; }
+    @media (max-width: 800px) { .demo { grid-template-columns: 1fr; } .panel { border-left: 0; border-top: 1px solid #e3d5b8; } }
+  </style>
+</head>
+<body>
+  <div id="demo-root"></div>
+  <script type="module" src="/src/demo/CharacterDemo.tsx"></script>
+</body>
+</html>

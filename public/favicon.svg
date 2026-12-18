@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d892"/>
+      <stop offset="1" stop-color="#c48e3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#140b06"/>
+  <g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 58V29C10 14 20 6 32 6s22 8 22 23v29" stroke-width="2"/>
+    <!-- calligraphic italic S and P, slanted like a chancery hand -->
+    <g transform="translate(6 0) skewX(-12)" stroke-width="3.6">
+      <path d="M31 24c-2-3-12-3.4-12 3.4c0 6.3 11.4 4.4 11.4 11.4c0 7.4-10.6 7-13 2.6"/>
+      <path d="M38 22v27M38 22.5c3-1.5 11-1.5 11 5.5c0 6.5-7 7.6-11 6.5"/>
+    </g>
+    <path d="M15 52c9 3.5 24 3.5 34-2.5" stroke-width="1.8"/>
+  </g>
+  <path d="M32 11l2.6 2.6-2.6 2.6-2.6-2.6z" fill="url(#g)"/>
+</svg>

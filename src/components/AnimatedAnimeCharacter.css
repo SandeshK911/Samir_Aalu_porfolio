@@ -1,0 +1,22 @@
+.anime-character {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.anime-character__fallback,
+.anime-character__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: var(--outline-filter, none);
+}
+.anime-character__fallback { object-fit: contain; pointer-events: none; }
+.anime-character__canvas { opacity: 0; transition: opacity 0.4s ease; }
+/* swap the static artwork for the rig once it has drawn its first frame */
+.anime-character[data-ready] .anime-character__canvas { opacity: 1; }
+.anime-character[data-ready] .anime-character__fallback { opacity: 0; transition: opacity 0.4s ease 0.1s; }

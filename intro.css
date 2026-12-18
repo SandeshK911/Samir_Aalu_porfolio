@@ -1,0 +1,204 @@
+/* ===================================================================
+   Opening: a Nepali chino (जन्म चिना, birth-chart scroll) unrolls,
+   showing name and roles, and the open scroll swells into the site.
+   Plays on every page load (?intro=hold keeps it open for previewing).
+   Hidden unless the inline script in <head> adds .intro-playing.
+   =================================================================== */
+.chino { display: none; }
+html.intro-playing { overflow: hidden; }
+html.intro-playing .chino {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(156, 58, 18, 0.28), transparent 60%),
+    radial-gradient(ellipse at center, #3a200f 0%, #1a0e05 78%);
+}
+
+.chino-scroll {
+  --h: min(62vh, 500px);
+  --w: min(400px, 82vw);
+  --ease: cubic-bezier(0.65, 0, 0.2, 1);
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  /* shadow is a separate pre-drawn layer (::before), scaled on the GPU;
+     a drop-shadow filter here would be re-blurred on every frame */
+}
+
+/* ---------- paper ---------- */
+.chino-paper {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50% 0 50% 0);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 248, 225, 0.55), transparent 70%),
+    linear-gradient(90deg, rgba(120, 60, 20, 0.2), transparent 10%, transparent 90%, rgba(120, 60, 20, 0.2)),
+    #efdcb1;
+  /* painted borders: vermilion band, cream, turmeric band */
+  box-shadow:
+    inset 0 0 0 7px #efdcb1,
+    inset 0 0 0 10px #9c2a12,
+    inset 0 0 0 14px #efdcb1,
+    inset 0 0 0 16px #c98a1e,
+    inset 0 0 40px rgba(120, 60, 20, 0.25);
+}
+.chino-inner {
+  font-style: normal;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 18px);
+  padding: 34px 30px;
+  text-align: center;
+  color: #5e3816;
+}
+.chino-head, .chino-name {
+  margin: 0;
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  color: #9c2a12;
+  line-height: 1.2;
+}
+.chino-head { font-size: clamp(17px, 2.6vh, 22px); letter-spacing: 0.08em; }
+.chino-name { font-size: clamp(34px, 6vh, 48px); color: #6b3f12; }
+.chino-sub {
+  margin: 0;
+  font-family: "IM Fell English SC", serif;
+  font-size: clamp(13px, 1.9vh, 16px);
+  letter-spacing: 0.18em;
+  color: #6b3f12;
+}
+.chino-orn { width: 70%; height: 10px; color: #9c2a12; }
+.chino-head, .chino-name, .chino-sub, .chino-orn, .chino-roles, .chino-tagline { opacity: 0; }
+
+/* ---------- rods ---------- */
+.chino-rod {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  height: 20px;
+  border-radius: 10px;
+  z-index: 2;
+  background: linear-gradient(180deg, #5a2e12 0%, #a5652f 38%, #7b4219 62%, #3e1e0a 100%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+}
+.chino-rod::before, .chino-rod::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 16px;
+  height: 30px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #6b4510, #f0c25a 45%, #b07a1c 70%, #5a3a0c);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.chino-rod::before { left: -12px; }
+.chino-rod::after { right: -12px; }
+.chino-rod--top { top: -10px; transform: translateY(calc(var(--h) / 2)); }
+.chino-rod--bottom { bottom: -10px; transform: translateY(calc(var(--h) / -2)); }
+
+.chino-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  padding: 8px 16px;
+  border: 1px solid rgba(240, 194, 90, 0.5);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #f0d9a8;
+  font-family: "IM Fell English SC", serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  opacity: 0;
+  animation: chino-fade 0.4s ease 0.4s forwards;
+}
+.chino-skip:hover, .chino-skip:focus-visible { background: rgba(240, 194, 90, 0.15); outline: none; }
+
+/* ---------- play ---------- */
+.chino.play .chino-rod--top { animation: chino-rod-open 1.6s var(--ease) 0.15s forwards; }
+.chino.play .chino-rod--bottom { animation: chino-rod-open 1.6s var(--ease) 0.15s forwards; }
+.chino.play .chino-paper { animation: chino-unroll 1.6s var(--ease) 0.15s forwards; }
+.chino.play .chino-head { animation: chino-fade 0.45s ease 0.55s forwards; }
+.chino.play .chino-orn { animation: chino-fade 0.4s ease 0.8s forwards; }
+.chino.play .chino-name { animation: chino-rise 0.45s ease 0.9s forwards; }
+.chino.play .chino-sub { animation: chino-rise 0.45s ease 1.0s forwards; }
+.chino.play .chino-roles { animation: chino-rise 0.45s ease 1.1s forwards; }
+.chino.play .chino-tagline { animation: chino-rise 0.45s ease 1.22s forwards; }
+
+.chino.leaving { animation: chino-fade-out 0.35s ease forwards; }
+
+@keyframes chino-rod-open { to { transform: translateY(0); } }
+@keyframes chino-unroll { to { clip-path: inset(0 0 0 0); } }
+@keyframes chino-fade { to { opacity: 1; } }
+@keyframes chino-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes chino-fade-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chino-paper { clip-path: none; }
+  .chino-rod--top, .chino-rod--bottom { transform: none; }
+
+  .chino-head, .chino-name, .chino-sub, .chino-orn, .chino-roles, .chino-tagline { opacity: 1; }
+  .chino.play *, .chino-skip { animation: none !important; opacity: 1; }
+  .chino.leaving .chino-skip { opacity: 0; }
+}
+
+/* ending: as soon as the scroll is open, it swells and fades into the page */
+.chino.opening { animation: chino-fade-out 0.5s ease forwards; }
+.chino.opening .chino-scroll { animation: chino-swell 0.5s ease-in forwards; }
+.chino.opening .chino-skip { opacity: 0; transition: opacity 0.2s; }
+@keyframes chino-swell { to { transform: scale(1.12); } }
+
+/* professional details under the name */
+.chino-roles {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(156, 42, 18, 0.35);
+  width: 86%;
+  display: grid;
+  gap: 3px;
+  font-family: "Fondamento", serif;
+  font-style: normal;
+  font-size: clamp(12px, 1.75vh, 15px);
+  color: #4a2a10;
+  line-height: 1.3;
+}
+.chino-tagline {
+  margin: 4px 0 0;
+  font-family: "Fondamento", serif;
+  font-style: italic;
+  font-size: clamp(12px, 1.7vh, 14px);
+  color: #9c2a12;
+}
+.chino-org {
+  font-family: "IM Fell English SC", serif;
+  letter-spacing: 0.12em;
+  color: #9c2a12;
+  margin-bottom: 3px;
+}
+
+/* ---------- performance ----------
+   Rods, shadow and the whole scroll move only with transform/opacity,
+   which the GPU composites without repainting. Only the paper's clip
+   repaints, and containment keeps that work inside the paper. */
+.chino-scroll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transform: scaleY(0);
+  will-change: transform;
+}
+.chino.play .chino-scroll::before { animation: chino-shadow-open 1.6s var(--ease) 0.15s forwards; }
+@keyframes chino-shadow-open { to { transform: scaleY(1); } }
+.chino-rod { will-change: transform; }
+.chino-paper { contain: strict; }
+.chino.opening .chino-scroll { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .chino-scroll::before { transform: none; }
+}

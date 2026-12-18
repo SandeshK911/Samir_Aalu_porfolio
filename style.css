@@ -1,0 +1,686 @@
+/* ==========================================================
+   Design tokens: ancient temple palette
+   ========================================================== */
+:root {
+  --bg: #120a06;
+  --surface: #1c120b;
+  --surface-2: #24170e;
+  --line: rgba(212, 162, 76, 0.22);
+  --line-strong: rgba(212, 162, 76, 0.5);
+  --text: #f1e4c8;
+  --muted: #b5a07c;
+  --gold: #d4a24c;
+  --gold-light: #f0cf86;
+  --saffron: #e0782a;
+  --vermilion: #b8321e;
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --deva: "Tiro Devanagari Sanskrit", serif;
+
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  --radius: 4px;
+  --max: 1120px;
+
+  --frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18' viewBox='0 0 48 18'%3E%3Cg fill='none' stroke='%23d4a24c' stroke-width='1'%3E%3Cpath d='M0 9h14M34 9h14'/%3E%3Cpath d='M24 2l7 7-7 7-7-7z'/%3E%3Cpath d='M24 5.5l3.5 3.5-3.5 3.5-3.5-3.5z'/%3E%3C/g%3E%3Ccircle cx='24' cy='9' r='1.2' fill='%23d4a24c'/%3E%3Ccircle cx='3' cy='9' r='1' fill='%23d4a24c'/%3E%3Ccircle cx='45' cy='9' r='1' fill='%23d4a24c'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(224, 120, 42, 0.16), transparent 70%),
+    radial-gradient(900px 500px at 100% 40%, rgba(184, 50, 30, 0.08), transparent 70%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: 0; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); }
+h3 { font-size: 24px; }
+em { font-style: italic; color: var(--gold-light); }
+.deva { font-family: var(--deva); }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+.container { width: min(var(--max), 100% - 2 * var(--s3)); margin-inline: auto; }
+.container.narrow { width: min(820px, 100% - 2 * var(--s3)); }
+
+/* Warm lamp-light that follows the cursor */
+.diya-glow {
+  position: fixed; left: 0; top: 0;
+  width: 520px; height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 160, 70, 0.09), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-999px, -999px);
+  transition: opacity .4s;
+}
+main, .footer, .nav { position: relative; z-index: 1; }
+
+/* ==========================================================
+   Buttons & links
+   ========================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 46px; padding: 0 var(--s3);
+  font: 500 15px/1 var(--sans);
+  letter-spacing: .3px;
+  color: #1a0f06;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--gold-light); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--gold); }
+.btn-sm { height: 36px; padding: 0 var(--s2); font-size: 14px; }
+.inline-link { color: var(--gold-light); border-bottom: 1px solid var(--line-strong); }
+.inline-link:hover { border-color: var(--gold); }
+
+/* ==========================================================
+   Navigation
+   ========================================================== */
+.nav {
+  position: sticky; top: 0;
+  background: rgba(18, 10, 6, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { font-family: var(--serif); font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.logo .deva {
+  position: relative;
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  font-size: 18px; line-height: 1; color: var(--gold);
+}
+.logo .deva::before {
+  /* diamond frame rotates; the letter stays upright */
+  content: "";
+  position: absolute; inset: 5px;
+  border: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+}
+.nav-links { display: flex; align-items: center; gap: var(--s4); }
+.nav-links a:not(.btn) { font-size: 14px; color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--gold-light); }
+.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: var(--s1); }
+.nav-toggle span { display: block; width: 22px; height: 1.5px; margin: 6px 0; background: var(--text); transition: transform .3s; }
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero { position: relative; padding: var(--s7) 0 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--s6);
+  align-items: center;
+  padding-bottom: var(--s7);
+}
+.shloka { font-size: 22px; color: var(--saffron); }
+.shloka-tr { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--muted); margin: 4px 0 var(--s4); }
+.hero h1 {
+  font-size: clamp(52px, 7.5vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--gold-light) 20%, var(--gold) 70%, #a8762c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.name-deva { font-size: 26px; color: var(--muted); margin-top: var(--s1); }
+.role { font-size: 15px; letter-spacing: .4px; color: var(--text); margin: var(--s3) 0 var(--s2); }
+.role .sep { color: var(--gold); font-size: 10px; margin: 0 10px; vertical-align: 2px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 540px; }
+.actions { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s4); }
+
+/* Portrait inside a temple arch */
+.hero-portrait { position: relative; display: grid; place-items: center; }
+.arch {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  background: rgba(18, 10, 6, 0.6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 80px rgba(224, 120, 42, 0.12);
+}
+.arch::before {
+  content: "";
+  position: absolute; inset: 4px;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 1211 / 1299;
+  overflow: hidden;
+  border-radius: 50% 50% 3px 3px / 31% 31% 3px 3px;
+  background: #f4ead6;
+  /* warm parchment tone, applied to photo and eye overlay alike */
+  filter: sepia(0.28) saturate(1.05) contrast(1.02);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.eye {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(90, 50, 35, .45) 0%, rgba(90, 50, 35, 0) 45%),
+    radial-gradient(ellipse at 50% 60%, #e6d8d1 0%, #d6c2b8 55%, #b89485 100%);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse closest-side, #000 62%, transparent 100%);
+}
+.iris {
+  position: absolute;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transition: transform .08s linear;
+}
+.plaque {
+  position: relative;
+  margin-top: -18px;
+  padding: 6px var(--s3);
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.frieze { height: 18px; background: var(--frieze) repeat-x center; opacity: .55; }
+
+/* ==========================================================
+   Sections
+   ========================================================== */
+.section { padding: var(--s7) 0; }
+.section-head { text-align: center; margin-bottom: var(--s5); }
+.deva-title {
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.2;
+  color: var(--gold);
+}
+.label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: var(--s1);
+}
+.lotus {
+  display: block;
+  width: 64px; height: 32px;
+  margin: var(--s2) auto 0;
+  color: var(--gold);
+}
+.section-head .lotus { position: relative; }
+
+.prose { max-width: 680px; margin-inline: auto; }
+.prose h2 { margin-bottom: var(--s3); }
+.prose p { color: var(--muted); font-size: 17px; }
+.prose p + p { margin-top: var(--s2); }
+
+/* Panels: double hairline frame, like a manuscript border */
+.panel {
+  position: relative;
+  padding: var(--s4);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .25s, transform .25s;
+}
+.panel::before {
+  content: "";
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(212, 162, 76, 0.1);
+  pointer-events: none;
+}
+.panel::after {
+  /* small diamond ornament at the top edge */
+  content: "";
+  position: absolute; top: -5px; left: 50%;
+  width: 9px; height: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  transform: translateX(-50%) rotate(45deg);
+}
+.panel:hover { border-color: var(--line-strong); }
+.panel h3 { margin-bottom: var(--s1); }
+.panel > p { color: var(--muted); }
+
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2); margin-bottom: var(--s2); }
+.panel-head h3 { margin: 0; }
+.org { color: var(--gold-light); font-size: 15px; }
+.date {
+  flex-shrink: 0;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--saffron);
+  padding: 4px 10px;
+  border: 1px solid rgba(224, 120, 42, 0.35);
+}
+
+.ticks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1) var(--s3); margin-top: var(--s3); }
+.ticks li { position: relative; padding-left: 22px; font-size: 15px; }
+.ticks li::before { content: "◆"; position: absolute; left: 0; top: 1px; font-size: 9px; color: var(--gold); }
+
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.list { list-style: none; margin-top: var(--s2); }
+.list li { padding: 10px 0; font-size: 15px; color: var(--muted); border-top: 1px solid rgba(212, 162, 76, 0.1); }
+.list li:first-child { border-top: 0; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+.card { display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-2px); }
+.card-index { font-family: var(--deva); font-size: 28px; color: var(--gold); line-height: 1; margin-bottom: var(--s2); }
+.card > p:not(.card-index):not(.card-tags) { flex: 1; }
+.card-tags { margin-top: var(--s3); font-size: 13px; letter-spacing: .5px; color: var(--saffron) !important; }
+
+.stack { display: grid; gap: var(--s3); }
+
+/* Contact */
+.contact-intro { margin-bottom: var(--s5); }
+.email-link {
+  display: inline-block;
+  margin-top: var(--s3);
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--gold-light);
+  border-bottom: 1px solid var(--line-strong);
+}
+.email-link:hover { border-color: var(--gold); }
+.form { display: grid; gap: var(--s3); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+label { display: grid; gap: var(--s1); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+input, textarea {
+  font: 16px/1.5 var(--sans);
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  outline: none;
+  resize: vertical;
+  transition: border-color .2s;
+  text-transform: none;
+  letter-spacing: 0;
+}
+input:focus, textarea:focus { border-color: var(--gold); }
+.form-foot { display: flex; align-items: center; gap: var(--s3); }
+.form-note { font-size: 14px; color: var(--gold-light); }
+
+/* Footer */
+.footer { padding-bottom: var(--s4); }
+.footer .frieze { margin-bottom: var(--s4); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; font-size: 14px; }
+.footer-links { display: flex; gap: var(--s3); }
+.footer-links a { color: var(--muted); transition: color .2s; }
+.footer-links a:hover { color: var(--gold-light); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 900px) {
+  .hero { padding-top: var(--s6); }
+  .hero-grid { grid-template-columns: 1fr; gap: var(--s5); text-align: center; }
+  .hero-portrait { order: -1; }
+  .arch { width: min(280px, 72vw); }
+  .lead { margin-inline: auto; }
+  .actions { justify-content: center; }
+  .cols { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .ticks { grid-template-columns: 1fr; }
+
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 68px; left: 0; right: 0;
+    flex-direction: column; gap: var(--s3);
+    padding: var(--s4);
+    background: rgba(18, 10, 6, 0.97);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-8px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s;
+  }
+  .nav-links.open { opacity: 1; transform: none; pointer-events: auto; }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+}
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+  .panel { padding: var(--s3); }
+  .panel-head { flex-direction: column; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   Old-map typography
+   Every Latin font is a calligraphic chancery hand (Fondamento),
+   with old-print small caps (IM Fell English SC) for labels.
+   Devanagari stays in a manuscript-style Devanagari face.
+   ========================================================== */
+:root {
+  --sans: "Fondamento", Georgia, serif;
+  --serif: "Fondamento", Georgia, serif;
+  --caps: "IM Fell English SC", Georgia, serif;
+}
+body { font-family: var(--sans); font-size: 18px; font-style: italic; }
+
+/* headings: the same pen, larger */
+h1, h2, h3, .logo-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hero h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1.1; white-space: nowrap; padding-right: .1em; }
+.hero-grid > * { min-width: 0; }
+@media (max-width: 900px) { .hero h1 { font-size: clamp(38px, 11vw, 64px); } }
+h2 { color: var(--gold-light); font-size: clamp(30px, 3.6vw, 42px); }
+h3 { color: var(--gold-light); font-size: 25px; }
+h2 em { color: var(--saffron); }
+.logo-text { font-size: 24px; color: var(--gold-light); }
+
+.deva, .deva-title, .card-index, .shloka { font-family: var(--deva); font-style: normal; }
+
+/* small-caps labels, like the capitals line in the sample */
+.label, .date, .card-tags, label, .org, .role, .nav-links a, .btn, .footer-links a {
+  font-family: var(--caps);
+  font-style: normal;
+}
+.label { font-size: 15px; letter-spacing: 2.5px; }
+.date { font-size: 14px; letter-spacing: 1.5px; }
+.card-tags { font-size: 15px; letter-spacing: 1px; }
+label { font-size: 15px; letter-spacing: 1.5px; }
+.org { font-size: 17px; letter-spacing: .5px; }
+.role { font-size: 16px; letter-spacing: .5px; }
+.nav-links a:not(.btn) { font-size: 17px; letter-spacing: .5px; }
+.btn { font-size: 17px; letter-spacing: 1px; font-weight: 400; }
+.btn-sm { font-size: 16px; }
+.footer-links a { font-size: 16px; letter-spacing: 1px; }
+
+.lead { font-size: 20px; }
+.prose p { font-size: 19px; }
+.ticks li, .list li { font-size: 17px; }
+input, textarea { font-family: var(--sans); font-style: italic; font-size: 17px; }
+.shloka-tr, .email-link { font-family: var(--sans); }
+
+/* ==========================================================
+   SP monogram
+   ========================================================== */
+.logo { gap: 12px; }
+.sp-mark { width: 40px; height: 40px; flex-shrink: 0; transition: transform .3s ease; }
+.logo:hover .sp-mark { transform: translateY(-2px); }
+.footer-mark { display: flex; justify-content: center; margin-bottom: var(--s4); }
+.sp-mark-lg { width: 72px; height: 72px; opacity: .9; }
+
+/* ==========================================================
+   Old parchment theme
+   Aged paper, brown ink, vermilion accents
+   ========================================================== */
+:root {
+  --paper: #ecdcb4;
+  --surface: rgba(255, 247, 224, 0.42);
+  --surface-2: rgba(255, 247, 224, 0.55);
+  --line: rgba(110, 66, 24, 0.28);
+  --line-strong: rgba(110, 66, 24, 0.55);
+  --text: #2e1c0e;
+  --muted: #5e4329;
+  --gold: #8a5a1c;
+  --gold-light: #6b3f12;
+  --saffron: #9c3a12;
+  --bg: var(--paper);
+
+  --frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18' viewBox='0 0 48 18'%3E%3Cg fill='none' stroke='%237a4c1e' stroke-width='1'%3E%3Cpath d='M0 9h14M34 9h14'/%3E%3Cpath d='M24 2l7 7-7 7-7-7z'/%3E%3Cpath d='M24 5.5l3.5 3.5-3.5 3.5-3.5-3.5z'/%3E%3C/g%3E%3Ccircle cx='24' cy='9' r='1.2' fill='%237a4c1e'/%3E%3Ccircle cx='3' cy='9' r='1' fill='%237a4c1e'/%3E%3Ccircle cx='45' cy='9' r='1' fill='%237a4c1e'/%3E%3C/svg%3E");
+}
+
+body {
+  color: var(--text);
+  background-color: var(--paper);
+  background-image:
+    /* burnt, darker edges */
+    radial-gradient(ellipse at center, transparent 45%, rgba(120, 70, 25, 0.22) 80%, rgba(80, 40, 10, 0.45) 100%),
+    /* large age stains */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900' preserveAspectRatio='none'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .27 0 0 0 0 .08 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.55'/%3E%3C/svg%3E"),
+    /* fine paper grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    /* fibres */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .4' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.25'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, scroll, scroll;
+  background-size: 100% 100%, 100% 100%, auto, auto;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+/* no stacking contexts between the portrait and the paper,
+   so the photo can blend into it */
+main, .footer { position: static; z-index: auto; }
+.nav { z-index: 10; }
+.diya-glow {
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255, 244, 210, 0.45), transparent 65%);
+}
+
+/* navigation */
+.nav { background: rgba(236, 220, 180, 0.88); }
+@media (max-width: 900px) { .nav-links { background: rgba(236, 220, 180, 0.98); } }
+
+/* buttons: brown ink */
+.btn {
+  color: #f6ead0;
+  background: linear-gradient(180deg, #6e4016, #4a2a0e);
+  border-color: #4a2a0e;
+}
+.btn-ghost { background: transparent; color: var(--gold-light); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--gold-light); }
+
+/* headings in dark ink, the name in a warm sepia ink gradient */
+.hero h1 {
+  background: linear-gradient(180deg, #5a3210 15%, #7a4a18 60%, #3a200a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.shloka { color: var(--saffron); }
+
+/* photo printed onto the page: white turns into paper */
+.arch { background: transparent; box-shadow: 0 18px 50px rgba(80, 45, 15, 0.22); }
+.portrait {
+  background: transparent;
+  mix-blend-mode: multiply;
+  filter: sepia(0.35) saturate(0.95) contrast(1.04);
+}
+
+/* panels: slightly lighter vellum with ink rules */
+.panel { background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+.panel::before { border-color: rgba(110, 66, 24, 0.14); }
+.panel::after { background: var(--paper); }
+.list li { border-top-color: rgba(110, 66, 24, 0.15); }
+.date { border-color: rgba(156, 58, 18, 0.4); }
+
+input, textarea { background: rgba(255, 250, 235, 0.55); color: var(--text); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+.frieze { opacity: .7; }
+
+/* expertise list in two columns */
+.list-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); }
+.list-2 li:nth-child(2) { border-top: 0; }
+@media (max-width: 560px) {
+  .list-2 { grid-template-columns: 1fr; }
+  .list-2 li:nth-child(2) { border-top: 1px solid rgba(110, 66, 24, 0.15); }
+}
+
+/* ==========================================================
+   Social links (ink by default, brand colour on hover)
+   ========================================================== */
+.facebook  { --brand: #1877f2; }
+.instagram { --brand: #d62976; }
+.github    { --brand: #181717; }
+.whatsapp  { --brand: #25d366; }
+.mail      { --brand: #9c3a12; }
+
+.socials {
+  list-style: none;
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+.social {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 46px; padding: 0 18px 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--gold-light);
+  font-family: var(--caps); font-style: normal; font-size: 16px; letter-spacing: .5px;
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.social svg {
+  width: 34px; height: 34px; padding: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  transition: color .2s, background .2s, border-color .2s;
+}
+.social:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-2px); }
+.social:hover svg { color: #fff; background: var(--brand); border-color: var(--brand); }
+
+.footer-links { gap: var(--s2); align-items: center; }
+.social-sm {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--gold-light);
+  transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+.social-sm svg { width: 18px; height: 18px; }
+.social-sm:hover { color: #fff; background: var(--brand); border-color: var(--brand); transform: translateY(-2px); }
+
+@media (max-width: 560px) {
+  .social { padding: 0 6px; }
+  .social span { display: none; }
+}
+
+
+/* ==========================================================
+   3D temple background (three.js)
+   ========================================================== */
+#temple-bg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .3;
+  /* print the render onto the parchment like an old engraving
+     (no CSS filter: re-filtering a full-screen canvas every frame is costly) */
+  mix-blend-mode: multiply;
+  transition: opacity .4s ease;
+}
+
+/* ==========================================================
+   Portrait: only the person, on the page background.
+   The photo's white background multiplies into the parchment,
+   and the bottom edge fades out so there is no visible frame.
+   ========================================================== */
+.arch {
+  width: min(340px, 100%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.arch::before { display: none; }
+.portrait {
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+@media (max-width: 900px) { .arch { width: min(260px, 70vw); } }
+
+/* ==========================================================
+   Rotating line-art mandala behind the person
+   The photo is a cutout (transparent background), so the mandala
+   shows around the person and never through them.
+   ========================================================== */
+.arch { position: relative; }
+.mandala {
+  position: absolute;
+  left: 50%;
+  top: 34%;               /* centred on the head */
+  width: 128%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform;
+}
+.portrait {
+  position: relative;
+  mix-blend-mode: normal;
+  background: transparent;
+}
+
+/* -------------------------------------------------------------
+   Astrological dial (mandala3d.js) with the photo clipped to it.
+   Canvas is 130% of the photo width, centred 45% down the photo;
+   the dial rim is at 0.55 x photo width from that centre.
+   ------------------------------------------------------------- */
+.mandala {
+  width: 130%;
+  top: 45%;
+  /* vermilion wash inside the dial, soft glow just past the rim */
+  background: radial-gradient(circle closest-side,
+    rgba(150, 52, 18, 0.05) 0%,
+    rgba(150, 52, 18, 0.10) 60%,
+    rgba(165, 56, 20, 0.28) 83%,
+    rgba(185, 64, 22, 0.24) 85.5%,
+    rgba(185, 64, 22, 0.08) 93%,
+    transparent 100%);
+  border-radius: 50%;
+}
+/* photo clipped to the dial circle (radius 54% of width; 54/1.0727 of height) */
+.portrait {
+  -webkit-mask-image: radial-gradient(ellipse 54% 50.34% at 50% 45%, #000 98.6%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 50.34% at 50% 45%, #000 98.6%, transparent 100%);
+}
+@media (max-width: 900px) {
+  .hero-portrait { margin-top: 56px; margin-bottom: 8px; }
+}
+@media (min-width: 901px) { .arch { width: min(470px, 100%); } }
+@media (max-width: 900px) { .arch { width: min(330px, 80vw); } .hero-portrait { margin-top: 64px; } }
+
+/* -------------------------------------------------------------
+   Animated illustrated character (src/components/AnimatedAnimeCharacter)
+   Artwork is 1199 x 1312; still clipped to the dial circle
+   (radius 54% of width = 49.35% of height, centred 45% down).
+   ------------------------------------------------------------- */
+.portrait {
+  aspect-ratio: 1199 / 1312;
+  filter: sepia(0.18) saturate(0.98) contrast(1.02);
+  -webkit-mask-image: radial-gradient(ellipse 54% 49.35% at 50% 45%, #000 98.6%, transparent 100%);
+          mask-image: radial-gradient(ellipse 54% 49.35% at 50% 45%, #000 98.6%, transparent 100%);
+}
+#character-root, #character-root > .anime-character { width: 100%; height: 100%; }
+#character-root > img { width: 100%; height: 100%; display: block; }
