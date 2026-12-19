@@ -43,7 +43,8 @@ function init() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // PCFSoftShadowMap was removed from three.js (it fell back to PCF with a warning)
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   // the temple doesn't move relative to the sun: draw the shadow map once
   renderer.shadowMap.autoUpdate = false;
 
@@ -506,12 +507,12 @@ function init() {
   })();
   const paveColor = paveTex.clone();
   paveColor.colorSpace = THREE.SRGBColorSpace;
-  const paveMat = new THREE.MeshStandardMaterial({
+  // Lambert, not Standard: the paving covers most of the screen and is
+  // matte anyway, so the cheaper diffuse shader looks the same
+  const paveMat = new THREE.MeshLambertMaterial({
     map: paveColor,
     bumpMap: paveTex,
     bumpScale: 2.5,
-    roughness: 0.92,
-    metalness: 0,
   });
   /** Texture coordinates from world x/z, so textures line up across pieces. */
   function worldUV(geo, tile) {
@@ -647,7 +648,7 @@ function init() {
     })();
     const roadColor = roadTex.clone();
     roadColor.colorSpace = THREE.SRGBColorSpace;
-    const roadMat = new THREE.MeshStandardMaterial({ map: roadColor, bumpMap: roadTex, bumpScale: 2, roughness: 0.95 });
+    const roadMat = new THREE.MeshLambertMaterial({ map: roadColor, bumpMap: roadTex, bumpScale: 2 });
 
     // street centre lines; the middle cell is the Durbar Square itself
     const X = [-95, -65, -35, 31, 61, 91], Z = [-87, -57, -27, 19, 49, 79], RW = 6;
@@ -833,11 +834,12 @@ function init() {
       geo.computeVertexNormals();
       return geo;
     })();
-    const mat = (o) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, ...o });
+    // thousands of matte pieces: the cheap diffuse shader is enough
+    const mat = (o) => new THREE.MeshLambertMaterial({ color: 0xffffff, ...o });
     const kinds = {
       wall: [unitBox, mat(), true],
-      wood: [unitBox, mat({ roughness: 0.8 }), false],
-      dark: [unitBox, mat({ roughness: 0.6 }), false],
+      wood: [unitBox, mat(), false],
+      dark: [unitBox, mat(), false],
       roof: [roofGeo, mat({ side: THREE.DoubleSide }), true],
     };
     for (const [kind, [geo, material, castShadow]] of Object.entries(kinds)) {
@@ -852,38 +854,62 @@ function init() {
     }
   }
 
-  // soft contact shadow on the paper
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.ShadowMaterial({ opacity: 0.16 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.21; // just under the paving
-  ground.receiveShadow = true;
-  scene.add(ground);
-
   // world-space height of the finial tip
   const TEMPLE_TOP = main.top * SCALE;
 
+
   // ---------------------------------------------------------------
-  // Camera motion: scroll orbits the temple, mouse tilts gently
+  // Motion setting. On: the camera drifts, orbits as you scroll and
+  // tilts with the mouse; bells, flames and banner move. Off: the
+  // camera eases round to face the front of the square and stays
+  // there, the details freeze, and nothing is drawn again except on a
+  // resize. The choice is remembered; the default follows
+  // prefers-reduced-motion.
   // ---------------------------------------------------------------
-  const target = { angle: 0, height: 0, mx: 0, my: 0 };
-  const cur = { angle: 0, height: 0, mx: 0, my: 0 };
-  let progress = 0;
+  const MOTION_KEY = "durbar-motion";
+  let motionOn = (() => {
+    try {
+      const saved = localStorage.getItem(MOTION_KEY);
+      if (saved) return saved === "on";
+    } catch { /* storage blocked: fall back to the system setting */ }
+    return !reduceMotion;
+  })();
+
+  // ---------------------------------------------------------------
+  // Camera pose. angle: orbit around the square (0 = the front, where
+  // the main temple's stairs face); height: scroll progress (lowers and
+  // brings in the camera); mx / my: mouse tilt; spin: the slow drift.
+  // ---------------------------------------------------------------
+  const FRONT = { angle: 0, height: 0, mx: 0, my: 0, spin: 0 };
+  const target = { ...FRONT };
+  const cur = { ...FRONT };
+  const KEYS = Object.keys(cur);
+  let mouseX = 0, mouseY = 0;
 
   let lastOpacity = "";
   const readScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
-    progress = max > 0 ? scrollY / max : 0;
-    target.angle = -0.55 + progress * 1.5;
-    target.height = progress;
+    const progress = max > 0 ? scrollY / max : 0;
     // soft behind the hero text, stronger further down the page
     const op = (0.24 + Math.min(progress * 3, 1) * 0.34).toFixed(2);
     if (op !== lastOpacity) canvas.style.opacity = lastOpacity = op;
+    return progress;
   };
-  addEventListener("scroll", readScroll, { passive: true });
+  /** Where the camera should be: following scroll and mouse, or the front view. */
+  function aim() {
+    const progress = readScroll();
+    if (!motionOn) { Object.assign(target, FRONT); return; }
+    target.angle = -0.55 + progress * 1.5;
+    target.height = progress;
+    target.mx = mouseX;
+    target.my = mouseY;
+  }
+  addEventListener("scroll", aim, { passive: true });
   addEventListener("mousemove", (e) => {
-    target.mx = e.clientX / innerWidth - 0.5;
-    target.my = e.clientY / innerHeight - 0.5;
-  });
+    mouseX = e.clientX / innerWidth - 0.5;
+    mouseY = e.clientY / innerHeight - 0.5;
+    if (motionOn) { target.mx = mouseX; target.my = mouseY; }
+  }, { passive: true });
 
   // Fit the square to the screen: on wide screens the whole square
   // (about 58 units across) spans the width; narrow screens fit less of
@@ -903,25 +929,33 @@ function init() {
     scene.fog.near = fitRadius * 0.95;
     scene.fog.far = fitRadius + PAVE * 0.7;
   };
-  addEventListener("resize", () => { resize(); if (reduceMotion) render(0); });
+  addEventListener("resize", () => { resize(); if (!looping) render(); });
 
-  const clock = new THREE.Clock();
+  // animation time for bells, flames and banner: only advances while
+  // motion is on, so they freeze in place when it is turned off
+  let animT = 0;
+  // drift time: restarts from 0 each time motion comes back on, so the
+  // camera sets off from the front view instead of swinging round
+  let driftT = 0;
+  // ease the camera to its new pose (false: jump straight there)
+  let easing = true;
 
-  function render(t) {
-    const k = reduceMotion ? 1 : 0.09;
-    for (const key of Object.keys(cur)) cur[key] += (target[key] - cur[key]) * k;
+  function render() {
+    const k = easing ? 0.09 : 1;
+    for (const key of KEYS) cur[key] += (target[key] - cur[key]) * k;
 
     // the camera sits where the square fills the screen, and comes in
     // a little as you scroll
     const radius = fitRadius * (1 - Math.min(cur.height * 2.5, 1) * 0.12);
-    const a = cur.angle + cur.mx * 0.25 + (reduceMotion ? 0 : t * 0.02);
+    const a = cur.angle + cur.spin + cur.mx * 0.25;
     // a raised viewpoint, above the town's rooftops: streets and houses
     // fill the bottom of the screen, the temples' pinnacles the top
     const camY = radius * 0.36 + cur.my * -3 - cur.height * 4;
     camera.position.set(Math.sin(a) * radius, camY, Math.cos(a) * radius);
     camera.lookAt(0, TEMPLE_TOP * 0.42, 0);
 
-    if (!reduceMotion) {
+    if (motionOn) {
+      const t = animT;
       swingBells(t);
       for (const l of lamps) {
         const f = Math.sin(t * 9 + l.phase) * 0.5 + Math.sin(t * 23 + l.phase * 2) * 0.3;
@@ -940,25 +974,77 @@ function init() {
     renderer.render(scene, camera);
   }
 
-  resize();
-  readScroll();
-  if (reduceMotion) {
-    render(0);
-    addEventListener("scroll", () => render(0), { passive: true });
-  } else {
-    // adaptive frame rate: full while the camera eases toward its target,
-    // low when only the small details (bells, flames, banner) move
-    let last = 0;
-    const moving = () => {
-      for (const key of Object.keys(cur)) if (Math.abs(target[key] - cur[key]) > 0.0015) return true;
-      return false;
-    };
-    renderer.setAnimationLoop(() => {
-      if (document.hidden) return;
-      const t = clock.getElapsedTime();
-      if (t - last < 1 / (moving() ? FPS : IDLE_FPS)) return;
-      last = t;
-      render(t);
-    });
+  // Render loop with an adaptive frame rate: full while the camera eases
+  // toward its target, low when only the small details move. With motion
+  // off it runs only until the camera has settled on the front view.
+  const clock = new THREE.Clock();
+  let last = 0, prev = 0, looping = false;
+  const moving = () => {
+    for (const key of KEYS) if (Math.abs(target[key] - cur[key]) > 0.0015) return true;
+    return false;
+  };
+  function tick() {
+    const now = clock.getElapsedTime();
+    if (document.hidden) { prev = now; return; }
+    const isMoving = moving();
+    if (now - last < 1 / (isMoving ? FPS : IDLE_FPS)) return;
+    // cap the step so coming back to the tab doesn't jump the animation
+    const dt = Math.min(now - prev, 0.1);
+    prev = last = now;
+    if (motionOn) {
+      animT += dt;
+      driftT += dt;
+      target.spin = driftT * 0.02;
+    }
+    render();
+    if (!motionOn && !isMoving) stopLoop(); // settled: a still picture from now on
   }
+  function startLoop() {
+    if (looping) return;
+    looping = true;
+    prev = last = clock.getElapsedTime();
+    renderer.setAnimationLoop(tick);
+  }
+  function stopLoop() {
+    looping = false;
+    renderer.setAnimationLoop(null);
+  }
+
+  function setMotion(on, { save = true, instant = false } = {}) {
+    motionOn = on;
+    if (save) try { localStorage.setItem(MOTION_KEY, on ? "on" : "off"); } catch { /* not saved */ }
+    updateButton();
+    if (!on) {
+      // fold the drift into the orbit angle, then take the shortest way
+      // round to the front
+      const a = cur.angle + cur.spin;
+      cur.angle = Math.atan2(Math.sin(a), Math.cos(a));
+      cur.spin = 0;
+    } else {
+      driftT = 0;
+    }
+    easing = !instant;
+    aim();
+    if (instant) { render(); if (on) startLoop(); return; }
+    startLoop();
+  }
+
+  // the toggle button lives in the page; show it only once the scene works
+  const button = document.getElementById("motion-toggle");
+  function updateButton() {
+    if (!button) return;
+    button.setAttribute("aria-pressed", String(motionOn));
+    button.querySelector(".motion-state").textContent = motionOn ? "On" : "Off";
+    button.title = motionOn
+      ? "Stop the Durbar Square background and face the front"
+      : "Animate the Durbar Square background";
+  }
+  if (button) {
+    button.hidden = false;
+    button.addEventListener("click", () => setMotion(!motionOn));
+  }
+
+  resize();
+  // starting with motion off: show the front view straight away
+  setMotion(motionOn, { save: false, instant: !motionOn });
 }
