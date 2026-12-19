@@ -1,8 +1,9 @@
 // ===================================================================
 // Astrological dial behind the portrait (three.js).
-// Vermilion ink on parchment: an outer ring of Sanskrit words with
-// three-bar marks between them, an inner ring of the twelve rashi
-// (zodiac) names, tick rings and a small orbiting circle. Rings are
+// Vermilion ink on parchment: an outer ring of Nepali words about his
+// role (projects, coordination, engineering...) with
+// three-bar marks between them, a plain middle ring with twelve
+// divisions, tick rings and a small orbiting circle. Rings are
 // drawn into canvas textures, sit at slightly different depths,
 // counter-rotate slowly and tilt toward the cursor.
 // ===================================================================
@@ -21,8 +22,9 @@ const R_OUT = 0.93;     // outer rim; the photo is clipped to this circle
 const PLANE = 0.98;     // half-size of each texture plane
 const TEX = 2048;
 
-const WORDS = ["धर्म", "कर्म", "ज्ञान", "शक्ति", "सत्य", "योग", "विद्या", "शान्ति"];
-const RASHI = ["मेष", "वृष", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुम्भ", "मीन"];
+// his role, in Nepali: project, coordination, operations, leadership,
+// engineer, circuit, systems, planning
+const WORDS = ["परियोजना", "समन्वय", "सञ्चालन", "नेतृत्व", "अभियन्ता", "परिपथ", "प्रणाली", "योजना"];
 
 if (canvas) {
   const fontReady = document.fonts
@@ -131,13 +133,10 @@ function init() {
     h.ring(0.79, 2.5);
   }), 0, 0.95);
 
-  // Middle ring: rashi names between double rings, fine ticks
+  // Middle ring: twelve divisions between double rings, fine ticks
   const middle = disc(paint((h) => {
     h.ring(0.765, 1.5);
-    RASHI.forEach((w, i) => {
-      h.text(w, 0.722, ((i + 0.5) / 12) * TAU, 0.048);
-      h.tick(0.68, 0.765, (i / 12) * TAU, 1.5);
-    });
+    for (let i = 0; i < 12; i++) h.tick(0.68, 0.765, (i / 12) * TAU, 1.5);
     h.ring(0.68, 2);
     h.ring(0.668, 1.2);
     for (let i = 0; i < 96; i++) h.tick(0.632, i % 8 ? 0.65 : 0.66, (i / 96) * TAU, i % 8 ? 1.2 : 2);
